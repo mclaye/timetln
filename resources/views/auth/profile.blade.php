@@ -171,7 +171,7 @@
                         <td>
                             <select name="role" class="form-select">
                                 <option value="admin" @selected($u->role === 'admin')>Admin</option>
-                                <option value="moderator" @selected($u->role === 'moderator')>Modérateur</option>
+                                <option value="manager" @selected($u->role === 'manager')>Manager</option>
                                 <option value="user" @selected($u->role === 'user')>User</option>
                             </select>
                         </td>

@@ -125,7 +125,7 @@ class AuthController extends Controller
             abort(403, 'Accès non autorisé.');
         }
 
-        $roles = ['admin', 'moderator', 'user'];
+        $roles = ['admin', 'manager', 'user'];
         return view('admin.users.profile', compact('user', 'roles'));
     }
 
@@ -143,7 +143,7 @@ class AuthController extends Controller
 
         // Seulement si le rôle est envoyé (admin)
         if ($request->has('role') && $user->isAdmin()) {
-            $rules['role'] = 'in:admin,moderator,user';
+            $rules['role'] = 'in:admin,manager,user';
         }
 
         $validated = $request->validate($rules);
@@ -189,7 +189,7 @@ class AuthController extends Controller
         }
 
         $request->validate([
-            'role' => 'required|in:admin,moderator,user',
+            'role' => 'required|in:admin,manager,user',
         ]);
 
         $user->update([
@@ -211,7 +211,7 @@ class AuthController extends Controller
         $request->validate([
             'name'  => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users,email,' . $user->id,
-            'role'  => 'required|in:admin,moderator,user',
+            'role'  => 'required|in:admin,manager,user',
         ]);
 
         $user->update($request->only(['name', 'email', 'role']));

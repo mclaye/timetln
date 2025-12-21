@@ -9,6 +9,10 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+use App\Livewire\Resources;
+
+Route::get('/resources', Resources::class)->name('resources.index');
+
 // Routes publiques
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -40,13 +44,6 @@ Route::middleware('auth')->group(function () {
     // Routes admin
     Route::middleware(['role:admin'])->prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
-    });
-
-    // Dashboard modérateur
-    Route::middleware(['role:moderator'])->prefix('moderator')->name('moderator.')->group(function () {
-        Route::get('/dashboard', function () {
-            return view('moderator.dashboard');
-        })->name('dashboard');
     });
 });
 

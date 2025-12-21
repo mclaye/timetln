@@ -57,9 +57,9 @@ class User extends Authenticatable
     /**
      * Vérifie si l'utilisateur est modérateur
      */
-    public function isModerator(): bool
+    public function isManager(): bool
     {
-        return $this->hasRole('moderator');
+        return $this->hasRole('manager');
     }
 
     /**
