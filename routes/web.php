@@ -1,14 +1,24 @@
 <?php
 
+use App\Livewire\AvailabilityRules;
+
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\UserController;
 use App\Livewire\Resources;
 
+
 Route::get('/', function () {
     return view('welcome');
 });
+Route::middleware(['role:admin,manager'])
+    ->get('/resources', Resources::class)
+    ->name('resources');
+
+Route::middleware(['role:admin,manager'])
+    ->get('/availability-rules', AvailabilityRules::class)
+    ->name('availability-rules');
 
 // Routes publiques
 Route::middleware('guest')->group(function () {
@@ -47,4 +57,3 @@ Route::middleware('auth')->group(function () {
         Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
     });
 });
-
