@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Inscription')
-<br><br><br><br><br><br>
+
 @section('content')
 <div class="row justify-content-center">
     <div class="col-md-6">

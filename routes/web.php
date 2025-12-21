@@ -4,14 +4,11 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\UserController;
+use App\Livewire\Resources;
 
 Route::get('/', function () {
     return view('welcome');
 });
-
-use App\Livewire\Resources;
-
-Route::get('/resources', Resources::class)->name('resources.index');
 
 // Routes publiques
 Route::middleware('guest')->group(function () {
@@ -23,6 +20,10 @@ Route::middleware('guest')->group(function () {
 
 // Routes protégées
 Route::middleware('auth')->group(function () {
+
+    Route::middleware(['role:admin,manager'])
+    ->get('/resources', Resources::class)
+    ->name('resources');
 
     Route::view("superadmin/user/index","superadmin.user.index")
         ->name("superadmin.user.index");

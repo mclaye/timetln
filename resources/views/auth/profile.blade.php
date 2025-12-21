@@ -3,7 +3,7 @@
 @section('title', 'Mon Profil')
 
 @section('content')
-<br><br><br><br><br><br>
+
 <div class="row justify-content-center">
     <div class="col-md-10">
         <div class="card">
@@ -43,14 +43,14 @@
                                 @enderror
                             </div>
                         </div>
-                        @if(auth()->user()->isAdmin())
+
                         <div class="row">
                             <div class="col-md-6 mb-3">
                                 <input type="hidden" class="form-control"
                                        name="role" value="{{ auth()->user()->role }}">
                             </div>
                         </div>
-                        @endif
+                       
                         <div class="row">
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Membre depuis</label>

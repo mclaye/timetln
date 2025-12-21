@@ -204,7 +204,7 @@ class AuthController extends Controller
      */
     public function updateUser(Request $request, User $user)
     {
-        if (!Auth::user()->isAdmin()) {
+        if (!Auth::user()->isAdmin() && !Auth::user()->isManager() && !Auth::user()->isUser()) {
             abort(403);
         }
 

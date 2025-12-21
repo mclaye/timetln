@@ -21,7 +21,7 @@
 							</a>
 						</li>
                         <li class="nav-item dropdown">
-							<a class="nav-link dropdown-toggle dropdown-toggle-nocaret" href="">
+							<a class="nav-link dropdown-toggle dropdown-toggle-nocaret" href="{{ route('resources')}}">
 								<div class="parent-icon"><i class='bx bx-home-alt'></i>
 								</div>
 								<div class="menu-title d-flex align-items-center">Resources</div>

@@ -24,7 +24,6 @@ class Resources extends Component
     public $location = '';
     public $metadata = '';
 
-
     protected function rules()
     {
         return [
