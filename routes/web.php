@@ -1,5 +1,19 @@
 <?php
 
+use App\Livewire\Settings;
+
+use App\Livewire\AuditLogs;
+
+use App\Livewire\Notifications;
+
+use App\Livewire\Payments;
+
+use App\Livewire\ReservationConflicts;
+
+use App\Livewire\Reservations;
+
+use App\Livewire\RecurrenceRules;
+
 use App\Livewire\AvailabilityRules;
 
 use Illuminate\Support\Facades\Route;
@@ -8,17 +22,29 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\UserController;
 use App\Livewire\Resources;
 
+use App\Livewire\MakeReservation;
+
+Route::middleware('auth')->group(function () {
+    Route::get('/reservations/create', MakeReservation::class)->name('reservations.create');
+});
+
 
 Route::get('/', function () {
     return view('welcome');
 });
-Route::middleware(['role:admin,manager'])
-    ->get('/resources', Resources::class)
-    ->name('resources');
 
-Route::middleware(['role:admin,manager'])
-    ->get('/availability-rules', AvailabilityRules::class)
-    ->name('availability-rules');
+Route::middleware(['role:admin,manager'])->group(function () {
+    Route::get('/resources', Resources::class)->name('resources');
+    Route::get('/availability-rules', AvailabilityRules::class)->name('availability-rules');
+    Route::get('/recurrence-rules', RecurrenceRules::class)->name('recurrence-rules');
+    Route::get('/reservations', Reservations::class)->name('reservations');
+    Route::get('/reservation-conflicts', ReservationConflicts::class)->name('reservation-conflicts');
+    Route::get('/payments', Payments::class)->name('payments');
+    Route::get('/notifications', Notifications::class)->name('notifications');
+    Route::get('/auditLogs', AuditLogs::class)->name('auditLogs');
+    Route::get('/settings', Settings::class)->name('settings');
+});
+
 
 // Routes publiques
 Route::middleware('guest')->group(function () {
@@ -57,3 +83,6 @@ Route::middleware('auth')->group(function () {
         Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
     });
 });
+
+
+

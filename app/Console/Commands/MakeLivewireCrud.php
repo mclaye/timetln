@@ -232,10 +232,10 @@ class {$pluralModel} extends Component
 
             if (\$this->isEditing) {
                 {$model}::findOrFail(\$this->{$modelVariable}Id)->update(\$data);
-                session()->flash('message', '{$model} updated successfully.');
+                session()->flash('message', '{$model} mis à jour avec succès.');
             } else {
                 {$model}::create(\$data);
-                session()->flash('message', '{$model} created successfully.');
+                session()->flash('message', '{$model} créé avec succès.');
             }
 
             DB::commit();
@@ -251,7 +251,7 @@ class {$pluralModel} extends Component
     {
         try {
             {$model}::findOrFail(\$id)->delete();
-            session()->flash('message', '{$model} deleted successfully.');
+            session()->flash('message', '{$model} supprimé avec succès.');
         } catch (\Exception \$e) {
             session()->flash('error', 'Error deleting.');
         }

@@ -16,8 +16,6 @@ class AvailabilityRule extends Model
 
     protected $casts = [
         'active' => 'boolean',
-        'start_time' => 'datetime:H:i',
-        'end_time' => 'datetime:H:i',
     ];
 
     // Relations

@@ -10,6 +10,7 @@ return new class extends Migration
     {
         Schema::create('reservations', function (Blueprint $table) {
             $table->id();
+            $table->string('numero_reservation');
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->foreignId('resource_id')->constrained()->onDelete('cascade');
             $table->dateTime('start_at');
@@ -17,7 +18,7 @@ return new class extends Migration
             $table->string('status')->default('pending'); // pending, confirmed, cancelled, completed
             $table->foreignId('recurrence_rule_id')->nullable()->constrained()->onDelete('set null');
             $table->decimal('price', 10, 2)->nullable();
-            $table->string('payment_status')->default('unpaid'); // unpaid, paid, refunded
+            $table->string('payment_status')->nullable();
             $table->timestamps();
 
             // Index pour optimiser les recherches de conflits

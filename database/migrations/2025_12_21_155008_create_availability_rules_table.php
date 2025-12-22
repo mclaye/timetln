@@ -11,8 +11,8 @@ return new class extends Migration
         Schema::create('availability_rules', function (Blueprint $table) {
             $table->id();
             $table->foreignId('resource_id')->constrained()->onDelete('cascade');
-            $table->datetime('start_time');
-            $table->datetime('end_time');
+            $table->time('start_time');
+            $table->time('end_time');
             $table->string('weekdays')->nullable(); // JSON ou CSV: "1,2,3,4,5"
             $table->boolean('active')->default(true);
             $table->timestamps();

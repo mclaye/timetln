@@ -9,28 +9,43 @@ class Resource extends Model
 {
     use HasFactory;
 
-    /**
-     * Les colonnes pouvant être assignées en masse
-     */
     protected $fillable = [
         'name',
         'type',
         'capacity',
         'location',
         'metadata',
+        'price', // 👈 Ajoutez si vous voulez des prix
     ];
 
-    /**
-     * Convertir le champ 'metadata' en tableau automatiquement
-     */
     protected $casts = [
         'metadata' => 'array',
         'capacity' => 'integer',
+        'price' => 'decimal:2',
     ];
 
+    // ============================================
+    // RELATIONS
+    // ============================================
+
     /**
-     * Relation optionnelle : équipements d'une salle
-     * (si type = 'room', cela peut contenir plusieurs équipements)
+     * Règles de disponibilité de cette ressource
+     */
+    public function availabilityRules()
+    {
+        return $this->hasMany(AvailabilityRule::class);
+    }
+
+    /**
+     * Réservations de cette ressource
+     */
+    public function reservations()
+    {
+        return $this->hasMany(Reservation::class);
+    }
+
+    /**
+     * Équipements d'une salle (si type = 'room')
      */
     public function equipments()
     {
@@ -38,7 +53,7 @@ class Resource extends Model
     }
 
     /**
-     * Relation optionnelle : salle parente d’un équipement
+     * Salle parente d'un équipement
      */
     public function parentRoom()
     {

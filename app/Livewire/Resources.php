@@ -71,7 +71,7 @@ class Resources extends Component
                 'location' => $this->location,
                 'metadata' => $this->metadata,
             ]);
-            session()->flash('message', 'Resource updated successfully.');
+            session()->flash('message', 'Resource mis à jour avec succès.');
         } else {
             Resource::create([
                 'name' => $this->name,
@@ -80,7 +80,7 @@ class Resources extends Component
                 'location' => $this->location,
                 'metadata' => $this->metadata,
             ]);
-            session()->flash('message', 'Resource created successfully.');
+            session()->flash('message', 'Resource créé avec succès.');
         }
 
         $this->closeModal();
@@ -89,7 +89,7 @@ class Resources extends Component
     public function delete($id)
     {
         Resource::findOrFail($id)->delete();
-        session()->flash('message', 'Resource deleted successfully.');
+        session()->flash('message', 'Resource supprimé avec succès.');
     }
 
     public function closeModal()

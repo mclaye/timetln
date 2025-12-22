@@ -8,6 +8,7 @@ class Reservation extends Model
 {
     protected $fillable = [
         'user_id',
+        'numero_reservation',
         'resource_id',
         'start_at',
         'end_at',
@@ -15,6 +16,7 @@ class Reservation extends Model
         'recurrence_rule_id',
         'price',
         'payment_status',
+        'google_event_id',
     ];
 
     protected $casts = [

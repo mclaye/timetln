@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    'google' => [
+        'calendar_id' => env('GOOGLE_CALENDAR_ID'),
+        'user_email' => env('GOOGLE_CALENDAR_USER_EMAIL'),
+        'auth_profile' => env('GOOGLE_CALENDAR_AUTH_PROFILE', 'service_account'),
+        'key_file' => env('GOOGLE_CALENDAR_KEY_FILE', 'storage/app/google/service-account.json'),
+    ],
+
 ];

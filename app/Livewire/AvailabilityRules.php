@@ -15,7 +15,6 @@ class AvailabilityRules extends Component
     use WithPagination;
 
     public $search = '';
-    public $filterResource = '';
     public $availabilityRuleId = null;
     public $isEditing = false;
     public $showModal = false;
@@ -23,21 +22,28 @@ class AvailabilityRules extends Component
     public $resource_id = null;
     public $start_time = '';
     public $end_time = '';
-    public $weekdays = '';
-    public $active = '';
-    public $resources = [];
+    public $weekdays = []; // Array pour les checkboxes
+    public $active = 1;
 
+    public $filterResource = '';
+    public $resources = [];
 
     protected function rules()
     {
         return [
-            'resource_id' => 'nullable',
+            'resource_id' => 'required|exists:resources,id',
             'start_time' => 'required',
-            'end_time' => 'required',
-            'weekdays' => 'required',
-            'active' => 'required'
+            'end_time' => 'required|after:start_time',
+            'weekdays' => 'required|array|min:1',
+            'active' => 'required',
         ];
     }
+
+    protected $messages = [
+        'weekdays.required' => 'Please select at least one day',
+        'weekdays.min' => 'Please select at least one day',
+        'end_time.after' => 'End time must be after start time',
+    ];
 
     public function mount()
     {
@@ -61,59 +67,48 @@ class AvailabilityRules extends Component
         $this->resetForm();
         $this->isEditing = true;
         $availabilityRule = AvailabilityRule::with(['resource'])->findOrFail($id);
+
         $this->availabilityRuleId = $availabilityRule->id;
         $this->resource_id = $availabilityRule->resource_id;
-        $this->start_time = $availabilityRule->start_time;
-        $this->end_time = $availabilityRule->end_time;
-        $this->weekdays = $availabilityRule->weekdays;
-        $this->active = $availabilityRule->active;
+
+        // Extraire HH:MM des timestamps
+        if ($availabilityRule->start_time instanceof \Carbon\Carbon) {
+            $this->start_time = $availabilityRule->start_time->format('H:i');
+            $this->end_time = $availabilityRule->end_time->format('H:i');
+        } else {
+            $this->start_time = substr($availabilityRule->start_time, 0, 5);
+            $this->end_time = substr($availabilityRule->end_time, 0, 5);
+        }
+
+        // Convertir string "1,2,3" en array [1,2,3]
+        $this->weekdays = explode(',', trim($availabilityRule->weekdays));
+        $this->active = $availabilityRule->active ? 1 : 0;
+
         $this->showModal = true;
     }
-
-    private function formatTimeForPostgres($time)
-{
-    if (empty($time)) return null;
-
-    // Si c'est déjà un objet Carbon/DateTime
-    if ($time instanceof \DateTime) {
-        return $time->format('H:i:s');
-    }
-
-    // Si c'est une string, la parser
-    try {
-        return \Carbon\Carbon::parse($time)->format('H:i:s');
-    } catch (\Exception $e) {
-        // Si c'est juste une heure (ex: "14:30")
-        if (preg_match('/^(\d{1,2}):(\d{2})$/', $time, $matches)) {
-            return sprintf('%02d:%02d:00', $matches[1], $matches[2]);
-        }
-        return $time;
-    }
-}
 
     public function save()
     {
         $this->validate();
 
-        $start_time = $this->formatTimeForPostgres($this->start_time);
-        $end_time = $this->formatTimeForPostgres($this->end_time);
-
         try {
             DB::beginTransaction();
+
+            // Ajouter :00 pour le format HH:MM:SS
             $data = [
-            'resource_id' => $this->resource_id,
-            'start_time' => $this->start_time,
-            'end_time' => $this->end_time,
-            'weekdays' => $this->weekdays,
-            'active' => $this->active,
+                'resource_id' => $this->resource_id,
+                'start_time' => $this->start_time . ':00',
+                'end_time' => $this->end_time . ':00',
+                'weekdays' => implode(',', $this->weekdays), // Convertir array en string "1,2,3"
+                'active' => (bool) $this->active,
             ];
 
             if ($this->isEditing) {
                 AvailabilityRule::findOrFail($this->availabilityRuleId)->update($data);
-                session()->flash('message', 'AvailabilityRule updated successfully.');
+                session()->flash('message', 'La règle de disponibilité a été mise à jour avec succès.');
             } else {
                 AvailabilityRule::create($data);
-                session()->flash('message', 'AvailabilityRule created successfully.');
+                session()->flash('message', 'Règle de disponibilité créée avec succès.');
             }
 
             DB::commit();
@@ -129,12 +124,17 @@ class AvailabilityRules extends Component
     {
         try {
             AvailabilityRule::findOrFail($id)->delete();
-            session()->flash('message', 'AvailabilityRule deleted successfully.');
+            session()->flash('message', 'Règle de disponibilité supprimée avec succès.');
         } catch (\Exception $e) {
             session()->flash('error', 'Error deleting.');
         }
     }
 
+    // Méthode pour sélection rapide des jours
+    public function selectWeekdays($days)
+    {
+        $this->weekdays = explode(',', $days);
+    }
 
     public function closeModal()
     {
@@ -147,20 +147,26 @@ class AvailabilityRules extends Component
         $this->resource_id = null;
         $this->start_time = '';
         $this->end_time = '';
-        $this->weekdays = '';
-        $this->active = '';
+        $this->weekdays = [];
+        $this->active = 1;
         $this->availabilityRuleId = null;
         $this->resetErrorBag();
     }
 
-    public function updatingSearch() { $this->resetPage(); }
+    public function updatingSearch()
+    {
+        $this->resetPage();
+    }
 
-    public function updatingfilterResource() { $this->resetPage(); }
+    public function updatingFilterResource()
+    {
+        $this->resetPage();
+    }
 
     public function clearFilters()
     {
         $this->search = '';
-        $this->filterResource = '';;
+        $this->filterResource = '';
         $this->resetPage();
     }
 
@@ -170,12 +176,13 @@ class AvailabilityRules extends Component
 
         if ($this->search) {
             $query->where(function($q) {
-                $q->where('id', 'like', '%' . $this->search . '%')
-                    ->orWhere('weekdays', 'like', '%' . $this->search . '%');;
+                $q->where('id', 'like', '%' . $this->search . '%');
             });
         }
 
-        if ($this->filterResource) { $query->where('resource_id', $this->filterResource); }
+        if ($this->filterResource) {
+            $query->where('resource_id', $this->filterResource);
+        }
 
         return view('livewire.availability-rules', [
             'items' => $query->latest()->paginate(15)
