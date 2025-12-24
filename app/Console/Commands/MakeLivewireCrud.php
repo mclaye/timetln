@@ -34,7 +34,7 @@ class MakeLivewireCrud extends Command
         $this->addRouteIfNeeded($model);
 
         $this->newLine();
-        $this->info("✅ CRUD generated successfully!");
+        $this->info(" CRUD generated successfully!");
         $this->displaySummary($model);
 
         return Command::SUCCESS;

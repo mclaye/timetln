@@ -139,6 +139,18 @@
                                type="date"
                                min="{{ now()->format('Y-m-d') }}"
                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                               <div class="form-group">
+    <label for="client_phone">Téléphone *</label>
+    <input type="tel"
+           id="client_phone"
+           name="client_phone"
+           class="form-control"
+           placeholder="77 123 45 67"
+           required>
+    <small class="form-text text-muted">
+        Format : 77 123 45 67 ou +221 77 123 45 67
+    </small>
+</div>
                     </div>
 
                     <!-- Time Slots -->
@@ -251,13 +263,11 @@
 </div>
 
 <script>
-// Listen for real-time updates via Laravel Echo
-window.addEventListener('DOMContentLoaded', () => {
+ window.addEventListener('DOMContentLoaded', () => {
     if (typeof Echo !== 'undefined') {
         Echo.channel('reservations')
             .listen('ReservationCreated', (e) => {
                 console.log('New reservation created:', e);
-                // Livewire component will handle the update automatically
             });
     }
 });

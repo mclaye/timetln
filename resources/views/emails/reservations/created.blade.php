@@ -122,7 +122,7 @@
 
 <div class="container">
     <div class="header">
-        <h1>✅ Réservation créée</h1>
+        <h1> Réservation créée</h1>
     </div>
 
     <div class="content">

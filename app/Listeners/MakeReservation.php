@@ -1,9 +1,5 @@
 <?php
 
-// ============================================
-// COMPOSANT LIVEWIRE: MakeReservation.php
-// app/Livewire/MakeReservation.php
-// ============================================
 
 namespace App\Livewire;
 
@@ -15,6 +11,7 @@ use App\Models\AvailabilityRule;
 use App\Services\AvailabilityService;
 use App\Services\ReservationService;
 use Carbon\Carbon;
+use App\Services\GoogleCalendarService;
 
 #[Title('Make a Reservation')]
 class MakeReservation extends Component
@@ -56,10 +53,6 @@ class MakeReservation extends Component
         $this->selectedDate = now()->format('Y-m-d');
     }
 
-    // ==========================================
-    // STEP 1: Resource Selection
-    // ==========================================
-
     public function selectResource($resourceId)
     {
         $this->selectedResourceId = $resourceId;
@@ -68,9 +61,6 @@ class MakeReservation extends Component
         $this->loadAvailableSlots();
     }
 
-    // ==========================================
-    // STEP 2: Date & Time Selection
-    // ==========================================
 
     public function updatedSelectedDate()
     {
@@ -130,9 +120,6 @@ class MakeReservation extends Component
         }
     }
 
-    // ==========================================
-    // STEP 3: Confirmation & Booking
-    // ==========================================
 
     public function confirmReservation()
     {
@@ -156,7 +143,8 @@ class MakeReservation extends Component
             } elseif ($result['requires_approval']) {
                 $this->successMessage .= ' Votre réservation est en attente d\'approbation.';
             } else {
-                $this->successMessage .= ' Votre réservation est confirmée !';
+
+                $this->successMessage .= ' confirmée !';
             }
 
             $this->reset(['currentStep', 'selectedResourceId', 'selectedDate', 'selectedStartTime', 'selectedEndTime']);
@@ -169,15 +157,52 @@ class MakeReservation extends Component
         }
     }
 
+
+        /**
+     * Crée l'événement dans Google Calendar
+     */
+    protected function createGoogleCalendarEvent($reservation): void
+    {
+        try {
+            Log::info('📅 LISTENER: Création événement Google Calendar', [
+                'reservation_id' => $reservation->id,
+            ]);
+
+            $googleCalendarService = app(GoogleCalendarService::class);
+
+            // Créer l'événement
+            $eventId = $googleCalendarService->createEvent($reservation);
+
+            if ($eventId) {
+                // Sauvegarder l'ID de l'événement Google
+                $reservation->update(['google_event_id' => $eventId]);
+
+                Log::info(' LISTENER: Événement Google Calendar créé', [
+                    'reservation_id' => $reservation->id,
+                    'google_event_id' => $eventId,
+                ]);
+            } else {
+                Log::warning('LISTENER: Échec création Google Calendar', [
+                    'reservation_id' => $reservation->id,
+                ]);
+            }
+
+        } catch (\Exception $e) {
+            Log::error('LISTENER: Erreur Google Calendar', [
+                'message' => $e->getMessage(),
+                'reservation_id' => $reservation->id,
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            // Ne pas bloquer si Google Calendar échoue
+        }
+    }
+
     protected function redirectToPayment($reservation)
     {
         // TODO: Implémenter intégration Stripe
         // return redirect()->route('payment.stripe', ['reservation' => $reservation->id]);
     }
-
-    // ==========================================
-    // Navigation
-    // ==========================================
 
     public function goBack()
     {
@@ -193,9 +218,6 @@ class MakeReservation extends Component
         $this->selectedDate = now()->format('Y-m-d');
     }
 
-    // ==========================================
-    // Real-time Updates
-    // ==========================================
 
     #[On('echo:reservations,ReservationCreated')]
     public function onReservationCreated($data)

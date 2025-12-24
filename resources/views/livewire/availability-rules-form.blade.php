@@ -106,11 +106,11 @@
                 <div class="flex gap-4">
                     <label class="flex items-center space-x-2 cursor-pointer">
                         <input type="radio" wire:model="active" value="1" class="w-4 h-4 text-blue-600">
-                        <span class="text-sm">✅ Active</span>
+                        <span class="text-sm"> Active</span>
                     </label>
                     <label class="flex items-center space-x-2 cursor-pointer">
                         <input type="radio" wire:model="active" value="0" class="w-4 h-4 text-gray-600">
-                        <span class="text-sm">❌ Inactive</span>
+                        <span class="text-sm"> Inactive</span>
                     </label>
                 </div>
                 @error('active') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror

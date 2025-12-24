@@ -14,7 +14,7 @@
                 @include('layouts.navbar')
 
             </div>
-             <br><br><br><br><br><br><br>
+             <br><br><br><br><br><br>
             @yield('content')
 
             @include('layouts.footer')

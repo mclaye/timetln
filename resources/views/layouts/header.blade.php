@@ -6,9 +6,15 @@
 
 						</div>
 						<div class="">
-                          <a href="{{ route('superadmin.user.index')}}">
-							<h4 class="logo-text">TimePLN</h4>
+                           @if(auth()->user()->isAdmin()|| auth()->user()->isManager())
+                                <a href="{{ route('dashboard')}}">
+                                <h4 class="logo-text">TimePLN</h4>
                           </a>
+                          @else
+                                <a href="{{ route('dashboard.user')}}">
+                                <h4 class="logo-text">TimePLN</h4>
+                          </a>
+                          @endif
 						</div>
 					</div>
 					<div class="mobile-toggle-menu d-block d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar"><i class='bx bx-menu'></i></div>
@@ -32,7 +38,7 @@
 						</a>
 						<ul class="dropdown-menu dropdown-menu-end">
                         @auth
-                          @if(auth()->user()->isAdmin())
+                          @if(auth()->user()->isAdmin()|| auth()->user()->isManager())
 							<li><a class="dropdown-item d-flex align-items-center" href="{{ route('profile') }}"><i class="bx bx-user fs-5"></i><span>Profile</span></a>
 							</li>
                           @else

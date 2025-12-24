@@ -24,7 +24,7 @@
                     <!-- Dashboard -->
                     <li class="nav-item">
                         <a class="nav-link dropdown-toggle dropdown-toggle-nocaret"
-                           href="{{ route('superadmin.user.index') }}">
+                           href="{{ route('dashboard') }}">
                             <div class="parent-icon">
                                 <i class='bx bx-home-alt'></i>
                             </div>
@@ -43,7 +43,7 @@
                             </div>
                         </a>
                     </li>
-                    <!-- Règles -->
+
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle dropdown-toggle-nocaret"
                            href="javascript:;"
@@ -75,7 +75,6 @@
                         </ul>
                     </li>
 
-                    <!-- Planning -->
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle dropdown-toggle-nocaret"
                            href="javascript:;"
@@ -105,6 +104,17 @@
                                 </a>
                             </li>
                         </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link dropdown-toggle dropdown-toggle-nocaret"
+                           href="{{ route('calendar.index') }}">
+                            <div class="parent-icon"><i class='bx bx-calendar'></i>
+								</div>
+                            <div class="menu-title d-flex align-items-center">
+                                Calendrier
+                            </div>
+                        </a>
                     </li>
 
                 </ul>

@@ -45,8 +45,11 @@ class AuthController extends Controller
      */
     private function redirectBasedOnRole()
     {
-        $user = Auth::user();
-        return redirect()->route('superadmin.user.index')->with('success', 'Connexion réussie !');
+       $user = Auth::user();
+       if (in_array($user->role, ['admin', 'manager'])) {
+            return redirect()->route('dashboard')->with('success', 'Connexion réussie !');
+       }
+       return redirect()->route('dashboard.user')->with('success', 'Connexion réussie !');
     }
 
     /**
@@ -81,10 +84,13 @@ class AuthController extends Controller
             'password' => Hash::make($request->password),
             'role' => 'user', // Rôle par défaut
         ]);
-
+      
         Auth::login($user);
 
-        return redirect()->route('superadmin.user.index')->with('success', 'Inscription réussie!');
+        if (in_array($user->role, ['admin', 'manager'])) {
+            return redirect()->route('dashboard')->with('success', 'Connexion réussie !');
+        }
+        return redirect()->route('dashboard.user')->with('success', 'Inscription réussie!');
     }
 
     /**

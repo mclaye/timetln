@@ -23,7 +23,7 @@
                     <!-- Dashboard -->
                     <li class="nav-item">
                         <a class="nav-link dropdown-toggle dropdown-toggle-nocaret"
-                           href="{{ route('superadmin.user.index') }}">
+                           href="{{ route('dashboard.user') }}">
                             <div class="parent-icon">
                                 <i class='bx bx-home-alt'></i>
                             </div>

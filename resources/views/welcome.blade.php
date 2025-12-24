@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Variables et reset */
+
         :root {
             --primary-color: #4361ee;
             --secondary-color: #3a0ca3;
@@ -132,7 +132,7 @@
             text-align: center;
         }
 
-        /* Header */
+
         header {
             position: fixed;
             top: 0;
@@ -203,7 +203,7 @@
             cursor: pointer;
         }
 
-        /* Hero */
+
         .hero {
             padding: 180px 0 100px;
             background: linear-gradient(135deg, #f0f4ff 0%, #e6f0ff 100%);
@@ -248,7 +248,7 @@
             transform: perspective(1000px) rotateY(-10deg);
         }
 
-        /* Fonctionnalités */
+
         .features-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -283,7 +283,7 @@
             color: var(--primary-color);
         }
 
-        /* Fonctionnement */
+
         .how-it-works {
             position: relative;
         }
@@ -330,7 +330,7 @@
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
         }
 
-        /* Avantages */
+
         .benefits-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -356,7 +356,7 @@
             color: var(--primary-color);
         }
 
-        /* Tarification */
+
         .pricing-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -430,7 +430,7 @@
             margin-right: 10px;
         }
 
-        /* Témoignages */
+
         .testimonials-slider {
             max-width: 800px;
             margin: 50px auto 0;
@@ -467,7 +467,7 @@
             object-fit: cover;
         }
 
-        /* CTA */
+
         .cta {
             background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
             color: white;
@@ -497,7 +497,7 @@
             background-color: var(--light-gray);
         }
 
-        /* Footer */
+
         footer {
             background-color: var(--dark-color);
             color: white;
@@ -565,7 +565,7 @@
             color: rgba(255, 255, 255, 0.7);
         }
 
-        /* Responsive */
+
         @media (max-width: 992px) {
             h1 {
                 font-size: 2.5rem;
@@ -707,8 +707,13 @@
 
                     @if(auth()->check())
                         <a
-                            href="{{ route('superadmin.user.index')}}"
+                        @if(auth()->user()->isAdmin() || auth()->user()->isManager())
+                            href="{{ route('dashboard')}}"
                             class="btn"
+                        @else
+                            href="{{ route('dashboard.user')}}"
+                            class="btn"
+                        @endif
                         >
                             Dashboard
                         </a>
@@ -988,10 +993,19 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-column">
-                    <a href="{{ route('superadmin.user.index')}}" class="logo" style="color: white; margin-bottom: 25px; display: inline-block;">
+                  @auth
+                  @if(auth()->user()->isAdmin()|| auth()->user()->isManager())
+                    <a href="{{ route('dashboard')}}" class="logo" style="color: white; margin-bottom: 25px; display: inline-block;">
                         <i class="fas fa-calendar-alt"></i>
                         <span>TimePLN</span>
                     </a>
+                      @else
+                       <a href="{{ route('dashboard.user')}}" class="logo" style="color: white; margin-bottom: 25px; display: inline-block;">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>TimePLN</span>
+                    </a>
+                    @endif
+                    @endauth
                     <p>Plateforme intelligente de gestion de réservations pour optimiser l'utilisation de vos salles, équipements et véhicules.</p>
 
                     <div class="social-icons">
@@ -1041,7 +1055,7 @@
     </footer>
 
     <script>
-        // Menu mobile
+
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mainNav = document.getElementById('main-nav');
 
@@ -1052,7 +1066,7 @@
                 : '<i class="fas fa-bars"></i>';
         });
 
-        // Fermer le menu en cliquant sur un lien
+
         const navLinks = document.querySelectorAll('#main-nav a');
         navLinks.forEach(link => {
             link.addEventListener('click', () => {
@@ -1061,7 +1075,7 @@
             });
         });
 
-        // Header scroll effect
+
         const header = document.getElementById('header');
         window.addEventListener('scroll', () => {
             if (window.scrollY > 50) {
@@ -1071,7 +1085,7 @@
             }
         });
 
-        // Smooth scroll for anchor links
+
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
                 e.preventDefault();

@@ -5,10 +5,10 @@ namespace App\Listeners;
 use App\Events\ReservationConfirmed;
 use App\Models\Notification;
 use App\Mail\ReservationConfirmedMail;
-use Illuminate\Contracts\Queue\ShouldQueue;
+ 
 use Illuminate\Support\Facades\Mail;
 
-class SendReservationConfirmedNotification implements ShouldQueue
+class SendReservationConfirmedNotification
 {
     public function handle(ReservationConfirmed $event): void
     {
