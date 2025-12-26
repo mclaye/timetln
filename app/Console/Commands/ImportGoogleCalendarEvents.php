@@ -20,7 +20,6 @@ class ImportGoogleCalendarEvents extends Command
         $imported = 0;
         $skipped = 0;
 
-        // Importer pour les 7 prochains jours
         $startDate = now();
         $endDate = now()->addDays(7);
 
@@ -30,13 +29,13 @@ class ImportGoogleCalendarEvents extends Command
             $events = $calendarService->getEvents($startDate, $endDate, $resource->id);
 
             foreach ($events as $event) {
-                // Vérifier si déjà importé
+
                 $exists = Reservation::where('google_event_id', $event['id'])->exists();
 
                 if (!$exists && !isset($event['reservation_id'])) {
-                    // Créer une réservation de blocage
+
                     Reservation::create([
-                        'user_id' => 1, // Admin ou système
+                        'user_id' => 1, 
                         'resource_id' => $resource->id,
                         'start_at' => Carbon::parse($event['start']),
                         'end_at' => Carbon::parse($event['end']),

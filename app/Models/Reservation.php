@@ -25,7 +25,6 @@ class Reservation extends Model
         'price' => 'decimal:2',
     ];
 
-    // Relations
     public function user()
     {
         return $this->belongsTo(User::class);
@@ -51,7 +50,6 @@ class Reservation extends Model
         return $this->hasOne(Payment::class);
     }
 
-    // Scopes pour optimisation
     public function scopeConfirmed($query)
     {
         return $query->where('status', 'confirmed');

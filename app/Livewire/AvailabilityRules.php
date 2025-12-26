@@ -22,7 +22,7 @@ class AvailabilityRules extends Component
     public $resource_id = null;
     public $start_time = '';
     public $end_time = '';
-    public $weekdays = []; // Array pour les checkboxes
+    public $weekdays = [];
     public $active = 1;
 
     public $filterResource = '';
@@ -71,7 +71,6 @@ class AvailabilityRules extends Component
         $this->availabilityRuleId = $availabilityRule->id;
         $this->resource_id = $availabilityRule->resource_id;
 
-        // Extraire HH:MM des timestamps
         if ($availabilityRule->start_time instanceof \Carbon\Carbon) {
             $this->start_time = $availabilityRule->start_time->format('H:i');
             $this->end_time = $availabilityRule->end_time->format('H:i');
@@ -80,7 +79,6 @@ class AvailabilityRules extends Component
             $this->end_time = substr($availabilityRule->end_time, 0, 5);
         }
 
-        // Convertir string "1,2,3" en array [1,2,3]
         $this->weekdays = explode(',', trim($availabilityRule->weekdays));
         $this->active = $availabilityRule->active ? 1 : 0;
 
@@ -94,12 +92,11 @@ class AvailabilityRules extends Component
         try {
             DB::beginTransaction();
 
-            // Ajouter :00 pour le format HH:MM:SS
             $data = [
                 'resource_id' => $this->resource_id,
                 'start_time' => $this->start_time . ':00',
                 'end_time' => $this->end_time . ':00',
-                'weekdays' => implode(',', $this->weekdays), // Convertir array en string "1,2,3"
+                'weekdays' => implode(',', $this->weekdays),
                 'active' => (bool) $this->active,
             ];
 
@@ -130,7 +127,6 @@ class AvailabilityRules extends Component
         }
     }
 
-    // Méthode pour sélection rapide des jours
     public function selectWeekdays($days)
     {
         $this->weekdays = explode(',', $days);

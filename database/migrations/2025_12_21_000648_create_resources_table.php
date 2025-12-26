@@ -9,11 +9,11 @@ return new class extends Migration {
     {
         Schema::create('resources', function (Blueprint $table) {
             $table->id();
-            $table->string('name');          // Nom de la salle ou équipement
-            $table->string('type');          // "room" ou "equipment"
-            $table->integer('capacity')->nullable();  // Capacité de la salle
-            $table->string('location')->nullable();   // Localisation
-            $table->json('metadata')->nullable();     // Infos supplémentaires
+            $table->string('name');
+            $table->string('type');
+            $table->integer('capacity')->nullable();
+            $table->string('location')->nullable();
+            $table->json('metadata')->nullable();     
             $table->timestamps();
         });
     }

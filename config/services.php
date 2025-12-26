@@ -42,6 +42,11 @@ return [
         'key_file' => env('GOOGLE_CALENDAR_KEY_FILE', 'storage/app/google/service-account.json'),
     ],
 
-     
+    'stripe' => [
+        'key' => env('STRIPE_KEY'),
+        'secret' => env('STRIPE_SECRET'),
+    ],
+
+
 
 ];

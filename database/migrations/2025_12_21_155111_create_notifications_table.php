@@ -11,8 +11,8 @@ return new class extends Migration
         Schema::create('notifications', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->string('type'); // email, sms, push, in_app
-            $table->text('payload'); // JSON
+            $table->string('type');
+            $table->text('payload');  
             $table->timestamp('read_at')->nullable();
             $table->timestamps();
 

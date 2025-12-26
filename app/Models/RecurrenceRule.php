@@ -19,7 +19,6 @@ class RecurrenceRule extends Model
         'until' => 'date',
     ];
 
-    // Relations
     public function reservations()
     {
         return $this->hasMany(Reservation::class);

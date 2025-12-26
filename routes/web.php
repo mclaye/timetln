@@ -15,6 +15,7 @@ use App\Livewire\Resources;
 use App\Livewire\MakeReservation;
 use App\Http\Controllers\GoogleCalendarController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\PaymentController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -61,8 +62,6 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile/user/{user}', [AuthController::class, 'deleteUser'])
     ->name('profile.user.delete');
 
-    Route::get('/reservations/create', MakeReservation::class)->name('reservations.create');
-
     Route::get('/dashboard/user', [UserController::class, 'index'])
         ->name('dashboard.user');
 
@@ -71,7 +70,27 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/reservations/create', MakeReservation::class)->name('reservations.create');
 
+
+        // Créer session Stripe Checkout
+    Route::get('/payment/{reservation}/checkout', [PaymentController::class, 'createCheckout'])
+        ->name('payment.checkout');
+
+    // Page de succès après paiement
+    Route::get('/payment/{reservation}/success', [PaymentController::class, 'success'])
+        ->name('payment.success');
+
+    // Page d'annulation de paiement
+    Route::get('/payment/{reservation}/cancel', [PaymentController::class, 'cancel'])
+        ->name('payment.cancel');
+
+    // Remboursement (admin uniquement)
+    Route::post('/payment/{reservation}/refund', [PaymentController::class, 'refund'])
+        ->name('payment.refund');
+
 });
+
+Route::post('/webhook/stripe', [PaymentController::class, 'webhook'])
+    ->name('webhook.stripe');
 
 
 

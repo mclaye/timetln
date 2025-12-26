@@ -20,7 +20,6 @@ class GoogleCalendarService
     {
         $this->client = $this->getClient();
 
-        // Fix certificat SSL
         $httpClient = new \GuzzleHttp\Client([
             'verify' => false,
             'timeout' => 30,
@@ -40,7 +39,6 @@ class GoogleCalendarService
         $client->setApplicationName(config('services.google.application_name', config('app.name')));
         $client->setScopes([GoogleCalendar::CALENDAR]);
 
-        // Chemin vers le fichier service account
         $credentialsPath = storage_path('app/google/service-account.json');
 
         if (!file_exists($credentialsPath)) {
@@ -58,7 +56,6 @@ class GoogleCalendarService
      */
     protected function getStartTime(Reservation $reservation): Carbon
     {
-        // Essayer différents noms de colonnes
         $possibleColumns = ['start_time', 'start_at', 'start_date', 'date_debut'];
 
         foreach ($possibleColumns as $column) {
@@ -75,7 +72,6 @@ class GoogleCalendarService
      */
     protected function getEndTime(Reservation $reservation): Carbon
     {
-        // Essayer différents noms de colonnes
         $possibleColumns = ['end_time', 'end_at', 'end_date', 'date_fin'];
 
         foreach ($possibleColumns as $column) {
@@ -96,12 +92,9 @@ class GoogleCalendarService
     public function createEvent($data): ?string
     {
         try {
-            // Déterminer le type de données reçues
             if ($data instanceof Reservation) {
-                // C'est un objet Reservation - construire l'événement depuis la réservation
                 $eventData = $this->buildEventFromReservation($data);
             } elseif (is_array($data)) {
-                // C'est un tableau - l'utiliser directement
                 $eventData = $data;
             } else {
                 throw new \Exception("Type de données invalide pour createEvent. Attendu: Reservation ou array, reçu: " . gettype($data));
@@ -136,11 +129,9 @@ class GoogleCalendarService
      */
     protected function buildEventFromReservation(Reservation $reservation): array
     {
-        // Obtenir les dates (gère automatiquement différents noms de colonnes)
         $startTime = $this->getStartTime($reservation);
         $endTime = $this->getEndTime($reservation);
 
-        // Déterminer le nom à utiliser pour le titre
         $clientName = $reservation->client_name ?? ($reservation->user ? $reservation->user->name : 'Client');
 
         $eventData = [
@@ -158,8 +149,8 @@ class GoogleCalendarService
             'reminders' => [
                 'useDefault' => false,
                 'overrides' => [
-                    ['method' => 'email', 'minutes' => 24 * 60], // 1 jour avant
-                    ['method' => 'popup', 'minutes' => 60], // 1 heure avant
+                    ['method' => 'email', 'minutes' => 24 * 60],
+                    ['method' => 'popup', 'minutes' => 60],
                 ],
             ],
             'extendedProperties' => [
@@ -172,15 +163,6 @@ class GoogleCalendarService
             'colorId' => $this->getColorIdByStatus($reservation->status),
         ];
 
-        // NOTE: Les Service Accounts ne peuvent pas inviter des attendees
-        // sans Domain-Wide Delegation. On met l'email dans la description à la place.
-        // $attendeeEmail = $reservation->client_email ?? ($reservation->user ? $reservation->user->email : null);
-        // if ($attendeeEmail) {
-        //     $eventData['attendees'] = [
-        //         ['email' => $attendeeEmail],
-        //     ];
-        // }
-
         return $eventData;
     }
 
@@ -192,7 +174,6 @@ class GoogleCalendarService
         try {
             $event = $this->service->events->get($this->calendarId, $eventId);
 
-            // Obtenir les dates
             $startTime = $this->getStartTime($reservation);
             $endTime = $this->getEndTime($reservation);
 
@@ -270,7 +251,6 @@ class GoogleCalendarService
                 'orderBy' => 'startTime',
             ];
 
-            // Filtrer par ressource si spécifié
             if ($resourceId) {
                 $optParams['privateExtendedProperty'] = "resource_id={$resourceId}";
             }
@@ -388,7 +368,6 @@ class GoogleCalendarService
                     ];
 
                 } catch (\Exception $e) {
-                    // Événement pas dans ce calendrier, continuer
                     continue;
                 }
             }
@@ -418,12 +397,10 @@ class GoogleCalendarService
             $description .= "📍 Lieu: {$reservation->resource->location}\n";
         }
 
-        // Déterminer le nom et email à utiliser
         $clientName = $reservation->client_name ?? ($reservation->user ? $reservation->user->name : 'N/A');
         $clientEmail = $reservation->client_email ?? ($reservation->user ? $reservation->user->email : 'N/A');
         $clientPhone = $reservation->client_phone ?? null;
 
-        // Informations client
         $description .= "\n👤 Client: {$clientName}\n";
         $description .= "📧 Email: {$clientEmail}\n";
 
@@ -431,7 +408,6 @@ class GoogleCalendarService
             $description .= "📞 Téléphone: {$clientPhone}\n";
         }
 
-        // Informations utilisateur (si différent du client)
         if ($reservation->user && $reservation->client_name && $reservation->client_name !== $reservation->user->name) {
             $description .= "\n👤 Utilisateur système: {$reservation->user->name}\n";
             $description .= "📧 Email utilisateur: {$reservation->user->email}\n";
@@ -443,7 +419,6 @@ class GoogleCalendarService
             $description .= "💰 Prix: " . number_format($reservation->price, 0, ',', ' ') . " FCFA\n";
         }
 
-        // Dates
         try {
             $startTime = $this->getStartTime($reservation);
             $endTime = $this->getEndTime($reservation);
@@ -451,7 +426,7 @@ class GoogleCalendarService
             $description .= "\n⏰ Début: " . $startTime->format('d/m/Y H:i') . "\n";
             $description .= "⏰ Fin: " . $endTime->format('d/m/Y H:i') . "\n";
         } catch (\Exception $e) {
-            // Ne pas bloquer si les dates ne sont pas trouvées
+        
         }
 
         $description .= "\n🆔 ID Réservation: #{$reservation->id}\n";
@@ -466,11 +441,11 @@ class GoogleCalendarService
     protected function getColorIdByStatus(string $status): string
     {
         return match($status) {
-            'pending' => '5',    // Jaune
-            'confirmed' => '10', // Vert
-            'cancelled' => '11', // Rouge
-            'completed' => '9',  // Bleu
-            default => '2',      // Vert clair (par défaut)
+            'pending' => '5',
+            'confirmed' => '10',
+            'cancelled' => '11',
+            'completed' => '9',
+            default => '2',
         };
     }
 }

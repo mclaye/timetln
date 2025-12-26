@@ -31,7 +31,6 @@ class AuthController extends Controller
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
 
-            // Redirection basée sur le rôle
             return $this->redirectBasedOnRole();
         }
 
@@ -77,12 +76,11 @@ class AuthController extends Controller
                 ->withInput();
         }
 
-        // Créer l'utilisateur avec rôle 'user' par défaut
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'role' => 'user', // Rôle par défaut
+            'role' => 'user',
         ]);
       
         Auth::login($user);
@@ -126,7 +124,6 @@ class AuthController extends Controller
      */
     public function showUserProfile(User $user)
     {
-        // Seul l'admin peut voir les profils des autres utilisateurs
         if (!Auth::user()->isAdmin()) {
             abort(403, 'Accès non autorisé.');
         }
@@ -147,7 +144,6 @@ class AuthController extends Controller
             'email' => 'required|string|email|max:255|unique:users,email,' . $user->id,
         ];
 
-        // Seulement si le rôle est envoyé (admin)
         if ($request->has('role') && $user->isAdmin()) {
             $rules['role'] = 'in:admin,manager,user';
         }
@@ -184,12 +180,10 @@ class AuthController extends Controller
      */
     public function updateUserRole(Request $request, User $user)
     {
-        // Vérifier si l'utilisateur est admin
         if (!Auth::user()->isAdmin()) {
             abort(403, 'Accès non autorisé.');
         }
 
-        // Empêcher de modifier son propre rôle
         if ($user->id === Auth::id()) {
             return back()->with('error', 'Vous ne pouvez pas modifier votre propre rôle.');
         }
@@ -231,12 +225,10 @@ class AuthController extends Controller
      */
     public function deleteUser(User $user)
     {
-        // Vérifier si l'utilisateur est admin
         if (!Auth::user()->isAdmin()) {
             abort(403, 'Accès non autorisé.');
         }
 
-        // Empêcher de supprimer son propre compte
         if ($user->id === Auth::id()) {
             return back()->with('error', 'Vous ne pouvez pas supprimer votre propre compte.');
         }

@@ -13,7 +13,7 @@ return new class extends Migration
             $table->foreignId('resource_id')->constrained()->onDelete('cascade');
             $table->time('start_time');
             $table->time('end_time');
-            $table->string('weekdays')->nullable(); // JSON ou CSV: "1,2,3,4,5"
+            $table->string('weekdays')->nullable();  
             $table->boolean('active')->default(true);
             $table->timestamps();
         });

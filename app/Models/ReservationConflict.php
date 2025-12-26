@@ -16,7 +16,6 @@ class ReservationConflict extends Model
         'resolved_at' => 'datetime',
     ];
 
-    // Relations
     public function reservation()
     {
         return $this->belongsTo(Reservation::class);
@@ -27,7 +26,6 @@ class ReservationConflict extends Model
         return $this->belongsTo(Reservation::class, 'conflicting_reservation_id');
     }
 
-    // Scopes
     public function scopeUnresolved($query)
     {
         return $query->whereNull('resolved_at');

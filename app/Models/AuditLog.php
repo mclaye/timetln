@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class AuditLog extends Model
 {
-    const UPDATED_AT = null; // Pas de updated_at pour les logs
+    const UPDATED_AT = null;  
 
     protected $fillable = [
         'user_id',
@@ -21,15 +21,11 @@ class AuditLog extends Model
         'created_at' => 'datetime',
     ];
 
-    // Relations
+    /**
+     * Relation avec l'utilisateur
+     */
     public function user()
     {
         return $this->belongsTo(User::class);
-    }
-
-    // Polymorphic relation
-    public function target()
-    {
-        return $this->morphTo();
     }
 }

@@ -1,7 +1,7 @@
 <?php
 
 
-namespace App\Livewire;
+namespace App\Livewires;
 
 use Livewire\Component;
 use Livewire\Attributes\Title;
@@ -16,24 +16,19 @@ use App\Services\GoogleCalendarService;
 #[Title('Make a Reservation')]
 class MakeReservation extends Component
 {
-    // Step management
     public $currentStep = 1;
 
-    // Step 1: Resource selection
     public $selectedResourceId = null;
     public $selectedResource = null;
 
-    // Step 2: Date & Time
     public $selectedDate = null;
     public $selectedStartTime = null;
     public $selectedEndTime = null;
     public $availableSlots = [];
 
-    // Step 3: Confirmation
     public $availabilityCheck = null;
     public $showConfirmation = false;
 
-    // Messages
     public $successMessage = null;
     public $errorMessage = null;
 
@@ -80,7 +75,6 @@ class MakeReservation extends Component
         Carbon::parse($this->selectedDate)
     );
 
-    // 🔍 DEBUG
     \Log::info('Available slots loaded:', [
         'resource_id' => $this->selectedResourceId,
         'date' => $this->selectedDate,
@@ -138,7 +132,6 @@ class MakeReservation extends Component
             $this->successMessage = $result['message'];
 
             if ($result['requires_payment']) {
-                // Rediriger vers paiement Stripe
                 $this->redirectToPayment($result['reservation']);
             } elseif ($result['requires_approval']) {
                 $this->successMessage .= ' Votre réservation est en attente d\'approbation.';
@@ -150,7 +143,6 @@ class MakeReservation extends Component
             $this->reset(['currentStep', 'selectedResourceId', 'selectedDate', 'selectedStartTime', 'selectedEndTime']);
             $this->currentStep = 1;
 
-            // Dispatch browser event for real-time update
             $this->dispatch('reservation-created', ['reservation' => $result['reservation']]);
         } else {
             $this->errorMessage = $result['message'];
@@ -158,7 +150,7 @@ class MakeReservation extends Component
     }
 
 
-        /**
+    /**
      * Crée l'événement dans Google Calendar
      */
     protected function createGoogleCalendarEvent($reservation): void
@@ -170,11 +162,9 @@ class MakeReservation extends Component
 
             $googleCalendarService = app(GoogleCalendarService::class);
 
-            // Créer l'événement
             $eventId = $googleCalendarService->createEvent($reservation);
 
             if ($eventId) {
-                // Sauvegarder l'ID de l'événement Google
                 $reservation->update(['google_event_id' => $eventId]);
 
                 Log::info(' LISTENER: Événement Google Calendar créé', [
@@ -194,7 +184,6 @@ class MakeReservation extends Component
                 'trace' => $e->getTraceAsString(),
             ]);
 
-            // Ne pas bloquer si Google Calendar échoue
         }
     }
 

@@ -11,10 +11,10 @@ return new class extends Migration
         Schema::create('audit_logs', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->nullable()->constrained()->onDelete('set null');
-            $table->string('action'); // created, updated, deleted, etc.
-            $table->string('target_type'); // Reservation, Resource, etc.
+            $table->string('action');
+            $table->string('target_type');
             $table->unsignedBigInteger('target_id');
-            $table->json('meta')->nullable(); // Données additionnelles
+            $table->json('meta')->nullable(); 
             $table->timestamp('created_at');
 
             $table->index(['target_type', 'target_id']);

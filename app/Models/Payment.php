@@ -12,19 +12,21 @@ class Payment extends Model
         'provider',
         'status',
         'transaction_id',
+        'stripe_payment_intent_id',
+        'stripe_checkout_session_id',
+        'metadata',
     ];
 
     protected $casts = [
         'amount' => 'decimal:2',
+        'metadata' => 'array',
     ];
 
-    // Relations
     public function reservation()
     {
         return $this->belongsTo(Reservation::class);
     }
 
-    // Scopes
     public function scopeCompleted($query)
     {
         return $query->where('status', 'completed');
@@ -33,5 +35,10 @@ class Payment extends Model
     public function scopePending($query)
     {
         return $query->where('status', 'pending');
+    }
+
+    public function scopeStripe($query)
+    {
+        return $query->where('provider', 'stripe');
     }
 }

@@ -18,19 +18,16 @@ class Notification extends Model
         'read_at' => 'datetime',
     ];
 
-    // Relations
     public function user()
     {
         return $this->belongsTo(User::class);
     }
 
-    // Scopes
     public function scopeUnread($query)
     {
         return $query->whereNull('read_at');
     }
 
-    // Methods
     public function markAsRead()
     {
         $this->update(['read_at' => now()]);

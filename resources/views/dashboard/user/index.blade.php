@@ -290,11 +290,10 @@
 @push('scripts')
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script>
-    // Données
+
     const myLast7DaysData = @json($myLast7Days);
     const myTopResourcesData = @json($myTopResources);
 
-    // Graphique 7 derniers jours
     const ctx1 = document.getElementById('chart1').getContext('2d');
     new Chart(ctx1, {
         type: 'line',
@@ -330,7 +329,6 @@
         }
     });
 
-    // Graphique Ressources Préférées
     const ctx2 = document.getElementById('chart2').getContext('2d');
     if (myTopResourcesData.length > 0) {
         new Chart(ctx2, {
@@ -356,7 +354,6 @@
         ctx2.canvas.parentElement.innerHTML = '<div class="text-center py-5"><i class="bx bx-data" style="font-size: 48px; color: #ccc;"></i><p class="text-secondary mt-2">Aucune donnée</p></div>';
     }
 
-    // Graphique Statuts
     const ctx4 = document.getElementById('chart4').getContext('2d');
     const statusData = [{{ $myConfirmedReservations }}, {{ $myPendingReservations }}, {{ $myCancelledReservations }}, {{ $myCompletedReservations }}];
 

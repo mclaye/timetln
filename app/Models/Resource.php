@@ -15,7 +15,7 @@ class Resource extends Model
         'capacity',
         'location',
         'metadata',
-        'price', // 👈 Ajoutez si vous voulez des prix
+        'price',
     ];
 
     protected $casts = [
@@ -24,9 +24,6 @@ class Resource extends Model
         'price' => 'decimal:2',
     ];
 
-    // ============================================
-    // RELATIONS
-    // ============================================
 
     /**
      * Règles de disponibilité de cette ressource

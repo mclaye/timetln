@@ -12,8 +12,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('reservation_id')->constrained()->onDelete('cascade');
             $table->decimal('amount', 10, 2);
-            $table->string('provider'); // stripe, mollie, cash
-            $table->string('status')->default('pending'); // pending, completed, failed, refunded
+            $table->string('provider');
+            $table->string('status')->default('pending');
             $table->string('transaction_id')->nullable();
             $table->timestamps();
 

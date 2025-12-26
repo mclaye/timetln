@@ -99,8 +99,7 @@
       </div>
       <h2>Créer un compte</h2>
       <p>
-        Rejoins la plateforme académique pour accéder à toutes les fonctionnalités :
-        gestion des élèves, notes, emplois du temps et suivi administratif.
+        Plateforme innovante qui simplifie et optimise la réservation de vos espaces et ressources.
       </p>
       <ul class="list-unstyled small">
         <li class="mb-2"><i class="bi bi-check-circle-fill me-2"></i>Accès sécurisé</li>

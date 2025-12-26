@@ -15,7 +15,6 @@ class SendReservationCreatedNotification implements ShouldQueue
     {
         $reservation = $event->reservation->load(['user', 'resource']);
 
-        // Créer notification in-app
         Notification::create([
             'user_id' => $reservation->user_id,
             'type' => 'in_app',
@@ -26,7 +25,6 @@ class SendReservationCreatedNotification implements ShouldQueue
             ]),
         ]);
 
-        // Envoyer email
         Mail::to($reservation->user->email)
             ->queue(new ReservationCreatedMail($reservation));
 
@@ -45,11 +43,9 @@ class SendReservationCreatedNotification implements ShouldQueue
 
             $googleCalendarService = app(GoogleCalendarService::class);
 
-            // Créer l'événement
             $eventId = $googleCalendarService->createEvent($reservation);
 
             if ($eventId) {
-                // Sauvegarder l'ID de l'événement Google
                 $reservation->update(['google_event_id' => $eventId]);
 
                 Log::info(' LISTENER: Événement Google Calendar créé', [
@@ -69,7 +65,6 @@ class SendReservationCreatedNotification implements ShouldQueue
                 'trace' => $e->getTraceAsString(),
             ]);
 
-            // Ne pas bloquer si Google Calendar échoue
         }
     }
 }

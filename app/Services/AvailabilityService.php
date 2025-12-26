@@ -16,19 +16,16 @@ class AvailabilityService
     {
         $resource = Resource::findOrFail($resourceId);
 
-        // 1. Vérifier les règles de disponibilité
         $rulesCheck = $this->checkAvailabilityRules($resource, $startAt, $endAt);
         if (!$rulesCheck['available']) {
             return $rulesCheck;
         }
 
-        // 2. Vérifier les conflits avec réservations existantes
         $conflictsCheck = $this->checkReservationConflicts($resource, $startAt, $endAt);
         if (!$conflictsCheck['available']) {
             return $conflictsCheck;
         }
 
-        // 3. Vérifier la capacité si applicable
         $capacityCheck = $this->checkCapacity($resource, $startAt, $endAt);
         if (!$capacityCheck['available']) {
             return $capacityCheck;
@@ -54,20 +51,16 @@ protected function checkAvailabilityRules(Resource $resource, Carbon $startAt, C
         return ['available' => false, 'message' => 'No availability rules defined', 'reason' => 'no_rules'];
     }
 
-    // 🔧 Variable pour tracker si AU MOINS une règle correspond
     $foundValidRule = false;
 
     foreach ($rules as $rule) {
-        // Vérifier le jour de la semaine
         $weekday = $startAt->dayOfWeek;
         $allowedWeekdays = array_map('trim', explode(',', $rule->weekdays));
 
-        // 🔧 Si le jour ne correspond pas, passer à la règle suivante
         if (!in_array((string)$weekday, $allowedWeekdays, false)) {
-            continue; // Passer à la règle suivante au lieu de retourner false
+            continue;
         }
 
-        // Gérer l'objet Carbon
         if ($rule->start_time instanceof \Carbon\Carbon) {
             $ruleStartHour = $rule->start_time->hour;
             $ruleStartMin = $rule->start_time->minute;
@@ -86,10 +79,9 @@ protected function checkAvailabilityRules(Resource $resource, Carbon $startAt, C
         $requestStart = $startAt->copy();
         $requestEnd = $endAt->copy();
 
-        // 🔧 Vérifier si le créneau demandé est dans les horaires de la règle
         if ($requestStart->gte($ruleStart) && $requestEnd->lte($ruleEnd)) {
             $foundValidRule = true;
-            break; // Une règle valide trouvée, on sort de la boucle
+            break;
         }
     }
 
@@ -109,7 +101,6 @@ protected function checkAvailabilityRules(Resource $resource, Carbon $startAt, C
      */
  protected function checkReservationConflicts(Resource $resource, Carbon $startAt, Carbon $endAt): array
 {
-    // 1. Vérifier réservations locales
     $conflicts = Reservation::where('resource_id', $resource->id)
         ->whereIn('status', ['confirmed', 'pending'])
         ->where(function ($query) use ($startAt, $endAt) {
@@ -122,7 +113,6 @@ protected function checkAvailabilityRules(Resource $resource, Carbon $startAt, C
         })
         ->get();
 
-    // 2. 🆕 Vérifier Google Calendar
     try {
         $calendarService = app(\App\Services\GoogleCalendarService::class);
         $googleEvents = $calendarService->getEvents($startAt, $endAt, $resource->id);
@@ -137,7 +127,6 @@ protected function checkAvailabilityRules(Resource $resource, Carbon $startAt, C
         }
     } catch (\Exception $e) {
         \Log::warning('Google Calendar check failed', ['error' => $e->getMessage()]);
-        // Continue même si Google Calendar échoue
     }
 
     if ($conflicts->isNotEmpty()) {
@@ -235,7 +224,7 @@ public function getDayAvailability(int $resourceId, Carbon $date): array
     }
 
     foreach ($rules as $rule) {
-        // Vérifier le jour de la semaine
+
         $weekday = $date->dayOfWeek;
         $allowedWeekdays = explode(',', trim($rule->weekdays));
 
@@ -243,25 +232,23 @@ public function getDayAvailability(int $resourceId, Carbon $date): array
             continue;
         }
 
-        // 🔧 Gérer l'objet Carbon ou string
+
         if ($rule->start_time instanceof \Carbon\Carbon) {
             $startHour = $rule->start_time->hour;
             $startMin = $rule->start_time->minute;
             $endHour = $rule->end_time->hour;
             $endMin = $rule->end_time->minute;
         } else {
-            // Si c'est une string
+
             $startTime = substr($rule->start_time, 0, 5);
             $endTime = substr($rule->end_time, 0, 5);
             [$startHour, $startMin] = explode(':', $startTime);
             [$endHour, $endMin] = explode(':', $endTime);
         }
 
-        // Créer les timestamps avec la date sélectionnée
         $slotStart = $date->copy()->setTime((int)$startHour, (int)$startMin, 0);
         $slotEnd = $date->copy()->setTime((int)$endHour, (int)$endMin, 0);
 
-        // Créneaux de 30 minutes
         $currentSlot = $slotStart->copy();
         while ($currentSlot->lt($slotEnd)) {
             $slotEndTime = $currentSlot->copy()->addMinutes(30);
@@ -288,12 +275,10 @@ public function getDayAvailability(int $resourceId, Carbon $date): array
      */
     protected function parseTimeWithDate(string $timeString, Carbon $date): Carbon
     {
-        // Si la chaîne ressemble à une heure seulement (HH:MM ou HH:MM:SS)
         if (preg_match('/^\d{2}:\d{2}(:\d{2})?$/', $timeString)) {
             return Carbon::parse($date->format('Y-m-d') . ' ' . $timeString);
         }
 
-        // Sinon, parse directement (date complète)
         return Carbon::parse($timeString);
     }
 }

@@ -149,7 +149,7 @@
             </div>
         </div>
 
-      
+
 
     </div>
 </div>
@@ -157,14 +157,12 @@
 @push('scripts')
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script>
-    // Données PHP converties en JavaScript
     const last7DaysData = @json($last7Days);
     const topResourcesData = @json($topResources);
 
     console.log('Last 7 Days Data:', last7DaysData);
     console.log('Top Resources Data:', topResourcesData);
 
-    // Graphique 7 derniers jours (Ligne)
     const ctx1 = document.getElementById('chart1').getContext('2d');
     new Chart(ctx1, {
         type: 'line',
@@ -233,10 +231,8 @@
         }
     });
 
-    // Graphique Top Ressources (Donut)
     const ctx2 = document.getElementById('chart2').getContext('2d');
 
-    // Vérifier s'il y a des données
     const hasTopResourcesData = topResourcesData.length > 0 && topResourcesData.some(item => item.total > 0);
 
     if (hasTopResourcesData) {
@@ -287,11 +283,10 @@
             }
         });
     } else {
-        // Afficher un message si pas de données
+
         ctx2.canvas.parentElement.innerHTML = '<div class="text-center py-5"><i class="bx bx-data" style="font-size: 48px; color: #ccc;"></i><p class="text-secondary mt-2">Aucune donnée disponible</p></div>';
     }
 
-    // Graphique Statuts (Donut)
     const ctx4 = document.getElementById('chart4').getContext('2d');
 
     const statusData = [
@@ -348,7 +343,7 @@
     }
 
     @if($userRole === 'admin' && $revenueThisMonth > 0)
-    // Graphique Revenus (Barres)
+
     const ctx3 = document.getElementById('chart3').getContext('2d');
     new Chart(ctx3, {
         type: 'bar',
@@ -393,7 +388,6 @@
     });
     @endif
 
-    // Log pour debug
     console.log('Graphiques chargés avec succès');
     console.log('Réservations 7 jours:', last7DaysData.map(item => item.count));
     console.log('Top Ressources:', topResourcesData.map(item => item.name + ': ' + item.total));

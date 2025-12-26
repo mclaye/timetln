@@ -104,23 +104,17 @@
     <!-- Colonne gauche : illustration / texte -->
     <div class="auth-illustration">
       <div class="badge mb-3">
-        <i class="bi bi-mortarboard me-1"></i> Portail académique
+        <i class="bi bi-mortarboard me-1"></i> Portail TimePLN
       </div>
-      <h2>Bienvenue sur le portail scolaire</h2>
+      <h2>Bienvenue sur le TimePLN</h2>
       <p>
-        Connecte-toi pour accéder à ton dashboard, gérer les élèves, les notes,
-        l'emploi du temps et les informations administratives.
+        Connecte-toi pour accéder à ton dashboard
       </p>
       <ul class="list-unstyled small">
         <li class="mb-2">
-          <i class="bi bi-check-circle-fill me-2"></i>Suivi des élèves en temps réel
+          <i class="bi bi-check-circle-fill me-2"></i>Réservation de vos espaces et ressources
         </li>
-        <li class="mb-2">
-          <i class="bi bi-check-circle-fill me-2"></i>Gestion des classes et matières
-        </li>
-        <li class="mb-2">
-          <i class="bi bi-check-circle-fill me-2"></i>Calendrier académique intégré
-        </li>
+      
       </ul>
     </div>
 
@@ -277,9 +271,6 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
   <script>
-    // -----------------------------
-    // 1) Toggle mot de passe visible/invisible
-    // -----------------------------
     const togglePasswordBtn = document.getElementById("togglePassword");
     const passwordInput = document.getElementById("password");
     const passwordIcon = document.getElementById("passwordIcon");
@@ -293,10 +284,6 @@
         passwordIcon.classList.toggle("bi-eye-slash");
       });
     }
-
-    // -----------------------------
-    // 2) Validation Bootstrap côté client
-    // -----------------------------
     const loginForm = document.getElementById("loginForm");
 
     if (loginForm) {
@@ -308,7 +295,6 @@
         }
       });
 
-      // Ajouter la validation Bootstrap aux champs
       const inputs = loginForm.querySelectorAll('input[required]');
       inputs.forEach(input => {
         input.addEventListener('input', () => {
@@ -318,16 +304,11 @@
         });
       });
     }
-
-    // -----------------------------
-    // 3) Gestion du modal register (si activé)
-    // -----------------------------
     @if(false) <!-- Si le modal est activé -->
     const registerModal = document.getElementById('registerModal');
     if (registerModal) {
       const registerModalInstance = new bootstrap.Modal(registerModal);
 
-      // Ouvrir le modal si des erreurs d'inscription sont présentes dans la session
       @if(session('register_errors'))
         registerModalInstance.show();
       @endif

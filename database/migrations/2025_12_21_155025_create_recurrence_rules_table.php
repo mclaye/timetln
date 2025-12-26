@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('recurrence_rules', function (Blueprint $table) {
             $table->id();
-            $table->string('type'); // daily, weekly, monthly, yearly
+            $table->string('type');  
             $table->integer('interval')->default(1);
             $table->integer('count')->nullable();
             $table->date('until')->nullable();

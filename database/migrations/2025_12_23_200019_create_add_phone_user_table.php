@@ -11,14 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        // Ajouter phone à la table users
         if (!Schema::hasColumn('users', 'phone')) {
             Schema::table('users', function (Blueprint $table) {
                 $table->string('phone')->nullable()->after('email');
             });
         }
 
-        // Ajouter client_phone à la table reservations
         if (!Schema::hasColumn('reservations', 'client_phone')) {
             Schema::table('reservations', function (Blueprint $table) {
                 $table->string('client_phone')->nullable()->after('user_id');

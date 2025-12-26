@@ -75,7 +75,6 @@ class ReservationService
                     'payment_status' => $data['price'] ? 'unpaid' : null,
                 ]);
 
-                // 🆕 Créer événement Google Calendar si confirmé
                 if ($status === 'confirmed') {
                     $eventId = $this->calendarService->createEvent($reservation);
                     if ($eventId) {
@@ -119,7 +118,6 @@ class ReservationService
 
                 $reservation->update(['status' => 'confirmed']);
 
-                // 🆕 Créer ou mettre à jour événement Google Calendar
                 if ($reservation->google_event_id) {
                     $this->calendarService->updateEvent($reservation, $reservation->google_event_id);
                 } else {
@@ -169,7 +167,6 @@ class ReservationService
 
                 $reservation->update(['status' => 'cancelled']);
 
-                // 🆕 Supprimer événement Google Calendar
                 if ($reservation->google_event_id) {
                     $this->calendarService->deleteEvent($reservation->google_event_id);
                 }

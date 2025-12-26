@@ -18,7 +18,6 @@ class AvailabilityRule extends Model
         'active' => 'boolean',
     ];
 
-    // Relations
     public function resource()
     {
         return $this->belongsTo(Resource::class);

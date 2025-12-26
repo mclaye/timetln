@@ -20,7 +20,7 @@
             min-height: 100vh;
         }
 
-       
+
         .header {
             background: #ffffff;
             border-bottom: 1px solid #dadce0;
@@ -430,7 +430,6 @@
                 height: 'auto',
                 firstDay: 1,
 
-                // Charger les événements
                 events: {
                     url: '{{ route("calendar.api.events") }}',
                     method: 'GET',
@@ -439,7 +438,6 @@
                     }
                 },
 
-                // Clic sur événement
                 eventClick: function(info) {
                     var description = info.event.extendedProps.description || 'Aucune description';
 
@@ -469,7 +467,6 @@
                     alert(message);
                 },
 
-                // Tooltip
                 eventDidMount: function(info) {
                     info.el.title = info.event.extendedProps.description || info.event.title;
                 }

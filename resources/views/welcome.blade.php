@@ -955,27 +955,7 @@
         </div>
     </section>
 
-    <!-- Témoignages -->
-    <section class="section section-light">
-        <div class="container">
-            <h2>Ils nous font confiance</h2>
-
-            <div class="testimonials-slider">
-                <div class="testimonial">
-                    <p class="testimonial-text">"TimePLN a révolutionné la gestion de nos 35 salles de réunion à Paris. Les conflits de réservation ont diminué de 90% et notre taux d'occupation a augmenté de 40%. L'interface est si intuitive que toute l'équipe l'a adoptée en quelques jours seulement."</p>
-
-                    <div class="client-info">
-                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sophie Martin" class="client-avatar">
-                        <div>
-                            <h4>Sophie Martin</h4>
-                            <p>Directrice des Opérations, Groupe TechnoFrance</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
+    
     <!-- CTA -->
     <section class="section">
         <div class="container">
@@ -1041,9 +1021,9 @@
                 <div class="footer-column">
                     <h3>Contact</h3>
                     <ul>
-                        <li><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> 123 Avenue des Technologies, 75015 Paris</li>
-                        <li><i class="fas fa-phone" style="margin-right: 10px;"></i> +33 1 23 45 67 89</li>
-                        <li><i class="fas fa-envelope" style="margin-right: 10px;"></i> contact@timepln.com</li>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Baobab 2, Grand Mbao, 17000 Pikine, Dakar</li>
+                        <li><i class="fas fa-phone" style="margin-right: 10px;"></i> +221 77 149 18 97</li>
+                        <li><i class="fas fa-envelope" style="margin-right: 10px;"></i> timeplnad@gmail.com</li>
                     </ul>
                 </div>
             </div>

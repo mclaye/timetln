@@ -16,7 +16,7 @@ class ReservationConfirmedMail extends Mailable
 
     public function __construct(public Reservation $reservation)
     {
-        //
+    
     }
 
     public function envelope(): Envelope
@@ -35,7 +35,6 @@ class ReservationConfirmedMail extends Mailable
 
     public function attachments(): array
     {
-        // Générer fichier iCal
         return [
             Attachment::fromData(fn () => $this->generateIcal(), 'reservation.ics')
                 ->withMime('text/calendar'),
